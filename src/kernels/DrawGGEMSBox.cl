@@ -84,7 +84,7 @@ kernel void draw_ggems_box(
 
   // Get index i, j and k of current voxel
   GGint3 indices;
-  indices.y = (global_id % (phantom_dimensions.x*phantom_dimensions.x)) / phantom_dimensions.x;
+  indices.y = (global_id % (phantom_dimensions.x*phantom_dimensions.y)) / phantom_dimensions.x;
   indices.x = (global_id % (phantom_dimensions.x*phantom_dimensions.y)) - indices.y*phantom_dimensions.x;
   indices.z = global_id / (phantom_dimensions.x*phantom_dimensions.y);
 
